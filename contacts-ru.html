@@ -325,10 +325,19 @@
         .contacts-info a:hover {
             color: #bd6541;
         }
-        .map-container {
+
+        /* ПРАВАЯ КОЛОНКА: КАРТА + КАРУСЕЛЬ */
+        .right-column {
             flex: 1.5;
             min-width: 280px;
-            height: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-self: flex-start;
+        }
+        .map-container {
+            width: 100%;
+            height: 260px;
             border-radius: 24px;
             overflow: hidden;
             border: 1px solid #e7e7e7;
@@ -338,6 +347,64 @@
             height: 100%;
             border: 0;
             display: block;
+        }
+
+        /* КАРУСЕЛЬ ПОД КАРТОЙ */
+        .map-carousel {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            border-radius: 24px;
+            border: 1px solid #e7e7e7;
+        }
+        .map-slides-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+        .map-slide {
+            flex: 0 0 100%;
+            height: 100%;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .map-slide-0 { background-image: url('images/dom1.jpg'); background-position: center 30%; }
+        .map-slide-1 { background-image: url('images/dom2.jpg'); background-position: center; }
+        .map-carousel::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0) 55%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .map-slider-dots {
+            position: absolute;
+            bottom: 16px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            z-index: 3;
+        }
+        .map-dot {
+            width: 8px;
+            height: 8px;
+            background-color: rgba(255,255,255,0.6);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .map-dot.active {
+            background-color: white;
+            width: 24px;
+            border-radius: 4px;
         }
 
         /* БЛОК ЗАПИСИ И СОГЛАСИЯ */
@@ -457,7 +524,7 @@
             .bottom-image { background-position: right center !important; }
             .contacts-title { font-size: 1.6rem; }
             .contacts-grid { flex-direction: column; }
-            .map-container { height: 250px; }
+            .map-container, .map-carousel { height: 220px; }
             .action-wrapper { padding: 40px 20px; }
         }
     </style>
@@ -524,13 +591,13 @@
             <div class="contacts-grid">
                 <div class="contacts-info">
                     <h3>📍 Адрес</h3>
-                    <p>Санкт-Петербург, ул. Ленина, 28</p>
+                    <p>Санкт-Петербург, ул. Введенская, д. 5/13 (вход через арку с ул. Б. Пушкарская)</p>
                     
                     <h3>📞 Телефон</h3>
                     <p><a href="tel:+79111919017">+7 (911) 191-90-17</a></p>
                     
                     <h3>✉️ Email</h3>
-                    <p><a href="mailto:my.pilates.body.home@gmail.com">my.pilates.body.home@gmail.com</a></p>
+                    <p><a href="mailto:pilatesbodyhome@yandex.ru">pilatesbodyhome@yandex.ru</a></p>
                     
                     <h3>💬 Мессенджеры</h3>
                     <p>
@@ -539,14 +606,29 @@
                     </p>
                 </div>
 
-                <!-- КАРТА -->
-                <div class="map-container">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1997.1546818427257!2d30.301834200000002!3d59.962757599999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46963145889414d1%3A0x26d7bfa57a7346b3!2sUlitsa%20Lenina%2C%2028%2C%20Sankt-Peterburg%2C%20Russia%2C%20197136!5e0!3m2!1sen!2sth!4v1776857376979!5m2!1sen!2sth" 
-                            style="border:0;" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
+                <!-- КАРТА + КАРУСЕЛЬ -->
+                <div class="right-column">
+                    <!-- КАРТА -->
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1997.5191467638372!2d30.298204176061834!3d59.956711560645694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x469631470578bcfd%3A0xea5ddf6f0668b0a4!2sVvedenskaya%20Ulitsa%2C%205%2F13%2C%20Sankt-Peterburg%2C%20Russia%2C%20197198!5e0!3m2!1sen!2sth!4v1797607027828!5m2!1sen!2sth" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="strict-origin-when-cross-origin">
+                        </iframe>
+                    </div>
+
+                    <!-- КАРУСЕЛЬ -->
+                    <div class="map-carousel">
+                        <div class="map-slides-container" id="mapSlidesContainer">
+                            <div class="map-slide map-slide-0"></div>
+                            <div class="map-slide map-slide-1"></div>
+                        </div>
+                        <div class="map-slider-dots" id="mapSliderDots">
+                            <div class="map-dot active" data-index="0"></div>
+                            <div class="map-dot" data-index="1"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -555,7 +637,7 @@
     <!-- БЛОК ЗАПИСИ И СОГЛАСИЯ -->
     <div class="action-wrapper">
         <div class="btn-wrapper">
-            <a href="https://t.me/+79111919017" target="_blank" class="btn-about">Записаться на пробное занятие</a>
+            <a href="https://max.ru/u/f9LHodD0cOJB0IbUntQS8xhIj99OzPWNasqHXmuQvySarFdRMBwIrdoMx1E" target="_blank" class="btn-about">Записаться на пробное занятие</a>
         </div>
         <div class="consent-box">
             <input type="checkbox" id="personalConsent" required>
@@ -621,11 +703,12 @@
 
     // ПРЕДЗАГРУЗКА ИЗОБРАЖЕНИЙ
     const imagesToPreload = [
-        'images/girlstretch.jpg', 'images/girlboat.jpg', 'images/main.jpg'
+        'images/girlstretch.jpg', 'images/girlboat.jpg', 'images/main.jpg',
+        'images/dom1.jpg', 'images/dom2.jpg'
     ];
     imagesToPreload.forEach(src => { const img = new Image(); img.src = src; });
 
-    // СЛАЙДЕР
+    // ================== ВЕРХНИЙ СЛАЙДЕР (HERO) ==================
     const slidesContainer = document.getElementById('slidesContainer');
     const dots = document.querySelectorAll('.dot');
     const slides = document.querySelectorAll('.slide');
@@ -704,6 +787,86 @@
     slider.addEventListener('mouseenter', stopAutoSlide);
     slider.addEventListener('mouseleave', startAutoSlide);
     startAutoSlide();
+
+    // ================== КАРУСЕЛЬ ПОД КАРТОЙ ==================
+    const mapSlidesContainer = document.getElementById('mapSlidesContainer');
+    const mapDots = document.querySelectorAll('.map-dot');
+    const mapSlides = document.querySelectorAll('.map-slide');
+    const totalMapSlides = mapSlides.length;
+    let mapAutoSlideInterval, mapIsTransitioning = false;
+    let mapCurrentPosition = 0;
+
+    const firstMapSlideClone = mapSlides[0].cloneNode(true);
+    mapSlidesContainer.appendChild(firstMapSlideClone);
+    mapSlidesContainer.style.transform = `translateX(0%)`;
+
+    function updateMapDots(index) {
+        const originalIndex = index % totalMapSlides;
+        mapDots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === originalIndex);
+        });
+    }
+
+    function goToNextMap() {
+        if (mapIsTransitioning) return;
+        mapIsTransitioning = true;
+        mapCurrentPosition++;
+        mapSlidesContainer.style.transform = `translateX(-${mapCurrentPosition * 100}%)`;
+        updateMapDots(mapCurrentPosition);
+        setTimeout(() => {
+            if (mapCurrentPosition >= totalMapSlides) {
+                mapSlidesContainer.style.transition = 'none';
+                mapCurrentPosition = 0;
+                mapSlidesContainer.style.transform = `translateX(0%)`;
+                updateMapDots(0);
+                setTimeout(() => {
+                    mapSlidesContainer.style.transition = 'transform 0.5s ease-in-out';
+                }, 20);
+            }
+            mapIsTransitioning = false;
+        }, 500);
+    }
+
+    function startMapAutoSlide() {
+        if (mapAutoSlideInterval) clearInterval(mapAutoSlideInterval);
+        mapAutoSlideInterval = setInterval(goToNextMap, 5000);
+    }
+    function stopMapAutoSlide() {
+        if (mapAutoSlideInterval) {
+            clearInterval(mapAutoSlideInterval);
+            mapAutoSlideInterval = null;
+        }
+    }
+
+    mapDots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => {
+            stopMapAutoSlide();
+            if (idx === (mapCurrentPosition % totalMapSlides)) { startMapAutoSlide(); return; }
+            if (idx === 0 && (mapCurrentPosition % totalMapSlides) === 1) {
+                mapIsTransitioning = true;
+                mapCurrentPosition = 0;
+                mapSlidesContainer.style.transition = 'transform 0.5s ease-in-out';
+                mapSlidesContainer.style.transform = `translateX(0%)`;
+                updateMapDots(0);
+                setTimeout(() => { mapIsTransitioning = false; }, 500);
+            } else if (idx === 1 && (mapCurrentPosition % totalMapSlides) === 0) {
+                goToNextMap();
+            } else {
+                if (mapIsTransitioning) return;
+                mapIsTransitioning = true;
+                mapCurrentPosition = idx;
+                mapSlidesContainer.style.transform = `translateX(-${mapCurrentPosition * 100}%)`;
+                updateMapDots(idx);
+                setTimeout(() => { mapIsTransitioning = false; }, 500);
+            }
+            startMapAutoSlide();
+        });
+    });
+
+    const mapCarousel = document.querySelector('.map-carousel');
+    mapCarousel.addEventListener('mouseenter', stopMapAutoSlide);
+    mapCarousel.addEventListener('mouseleave', startMapAutoSlide);
+    startMapAutoSlide();
 </script>
 </body>
 </html>
