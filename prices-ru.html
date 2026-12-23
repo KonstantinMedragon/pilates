@@ -303,17 +303,18 @@
         .prices-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 30px;
+            gap: 24px;
             justify-content: center;
             margin-bottom: 3rem;
         }
         .price-card {
-            flex: 1;
-            min-width: 260px;
+            flex: 1 1 210px;
+            min-width: 210px;
+            max-width: 240px;
             background: #ffffff;
             border: 1px solid #e7e7e7;
             border-radius: 28px;
-            padding: 32px 24px;
+            padding: 32px 20px;
             display: flex;
             flex-direction: column;
             transition: all 0.3s ease;
@@ -325,19 +326,12 @@
         }
         .price-name {
             font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
+            font-size: 1.25rem;
             font-weight: 500;
             color: #3c3c3c;
-            margin-bottom: 0.75rem;
-            text-align: center;
-        }
-        .price-desc {
-            font-family: 'Josefin Sans', sans-serif;
-            font-size: 0.9rem;
-            color: #5a5a5a;
             margin-bottom: 1.5rem;
-            line-height: 1.4;
             text-align: center;
+            line-height: 1.25;
         }
         .price-footer {
             margin-top: auto;
@@ -345,10 +339,11 @@
         }
         .price-value {
             font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
+            font-size: 2rem;
             font-weight: 600;
             color: #3c3c3c;
             margin-bottom: 0.25rem;
+            white-space: nowrap;
         }
         .price-duration {
             font-family: 'Josefin Sans', sans-serif;
@@ -356,7 +351,7 @@
             color: #888;
         }
 
-        /* VALUE BLOCK (small groups) */
+        /* VALUE BLOCK */
         .value-block {
             max-width: 760px;
             margin: 2rem auto 0;
@@ -371,13 +366,13 @@
             font-size: 1rem;
             line-height: 1.6;
             color: #3c3c3c;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
         }
         .value-block p:last-child {
             margin-bottom: 0;
         }
 
-        /* BOOKING BUTTON + CONSENT (white background after prices) */
+        /* BOOKING BUTTONS + CONSENT */
         .action-wrapper {
             background: #ffffff;
             max-width: 760px;
@@ -385,7 +380,11 @@
             padding: 48px 24px;
         }
         .btn-wrapper {
-            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
             margin-bottom: 16px;
         }
         .btn-about {
@@ -401,6 +400,7 @@
             transition: all 0.25s ease;
             font-family: 'Josefin Sans', sans-serif;
             cursor: pointer;
+            text-align: center;
         }
         .btn-about:hover {
             background: #bd6541;
@@ -495,9 +495,11 @@
             .studio-logo { font-size: 1.5rem; }
             .studio-tagline { letter-spacing: 0.15em; }
             .prices-title { font-size: 1.6rem; }
-            .price-card { min-width: 100%; }
+            .price-card { min-width: 100%; max-width: 100%; }
             .value-block { padding: 24px 20px; }
             .action-wrapper { padding: 40px 20px; }
+            .btn-wrapper { flex-direction: column; gap: 12px; }
+            .btn-about { width: 100%; max-width: 320px; }
         }
     </style>
 </head>
@@ -510,7 +512,7 @@
         <a href="prices-en.html" class="lang-option">EN</a>
     </div>
 
-    <!-- BURGER MENU (updated links to -ru.html) -->
+    <!-- BURGER MENU -->
     <div class="burger-wrapper">
         <div class="burger-menu" id="burgerMenu">
             <div class="burger-icon">
@@ -563,43 +565,47 @@
 
             <div class="prices-grid">
                 <div class="price-card">
-                    <div class="price-name">Индивидуальные тренировки</div>
-                    <div class="price-desc">Персональная работа с телом с учётом ваших особенностей и состояния</div>
+                    <div class="price-name">Пробная тренировка</div>
                     <div class="price-footer">
-                        <div class="price-value">4 500 ₽</div>
+                        <div class="price-value">2 500 ₽</div>
                         <div class="price-duration">55 минут</div>
                     </div>
                 </div>
                 <div class="price-card">
-                    <div class="price-name">Сплит-тренировки</div>
-                    <div class="price-desc">Занятие вдвоём с сохранением индивидуального подхода</div>
+                    <div class="price-name">Индивидуальная тренировка</div>
                     <div class="price-footer">
                         <div class="price-value">3 500 ₽</div>
-                        <div class="price-duration">с человека / 55 минут</div>
+                        <div class="price-duration">55 минут</div>
                     </div>
                 </div>
                 <div class="price-card">
-                    <div class="price-name">Аренда студии</div>
-                    <div class="price-desc">Самостоятельные занятия в пространстве Pilates.Body.Home</div>
+                    <div class="price-name">Абонемент на 4 занятия</div>
                     <div class="price-footer">
-                        <div class="price-value">1 500 ₽</div>
-                        <div class="price-duration">60 минут</div>
+                        <div class="price-value">12 500 ₽</div>
+                        <div class="price-duration">4 × 55 минут</div>
+                    </div>
+                </div>
+                <div class="price-card">
+                    <div class="price-name">Аренда студии от 2 часов</div>
+                    <div class="price-footer">
+                        <div class="price-value">900 ₽/час</div>
+                        <div class="price-duration">от 2 часов</div>
                     </div>
                 </div>
             </div>
 
             <div class="value-block">
-                <p>В нашей студии одновременно занимаются не более трёх человек.</p>
-                <p>Мы работаем в формате мини-групп и индивидуальных тренировок, чтобы сохранить главное — внимание к телу и спокойный ритм занятия.</p>
-                <p>Фактически каждое занятие проходит почти индивидуально, потому что тренер видит каждого и корректирует движения под ваши задачи.</p>
+                <p>Мы работаем в формате индивидуальных тренировок, чтобы сохранить главное — внимание к телу и спокойный ритм занятия.</p>
+                <p>Тренер подбирает тренировку под задачи и возможности клиента для наиболее успешной практики.</p>
             </div>
         </div>
     </div>
 
-    <!-- BOOKING & CONSENT (after prices) -->
+    <!-- BOOKING & CONSENT -->
     <div class="action-wrapper">
         <div class="btn-wrapper">
-            <a href="https://t.me/+79111919017" target="_blank" class="btn-about">Записаться на пробное занятие</a>
+            <a href="https://t.me/+79111919017" target="_blank" class="btn-about">Записаться в Telegram</a>
+            <a href="https://max.ru/u/f9LHodD0cOJB0IbUntQS8xhIj99OzPWNasqHXmuQvySarFdRMBwIrdoMx1E" target="_blank" class="btn-about">Записаться в MAX</a>
         </div>
         <div class="consent-box">
             <input type="checkbox" id="personalConsent" required>
@@ -640,10 +646,18 @@
 
 </div>
 
-<!-- YCLIENTS SCRIPT -->
-<script type="text/javascript" src="https://w2183283.yclients.com/widgetJS" charset="UTF-8"></script>
-
 <script>
+    // ================== YCLIENTS (управляемый виджет) ==================
+    // Установите true, когда потребуется включить виджет YCLIENTS
+    const ENABLE_YCLIENTS = false;
+    if (ENABLE_YCLIENTS) {
+        const yclientsScript = document.createElement('script');
+        yclientsScript.type = 'text/javascript';
+        yclientsScript.src = 'https://w2183283.yclients.com/widgetJS';
+        yclientsScript.charset = 'UTF-8';
+        document.body.appendChild(yclientsScript);
+    }
+
     // BURGER MENU LOGIC
     const burgerMenu = document.getElementById('burgerMenu');
     const navMenu = document.getElementById('navMenu');
