@@ -275,6 +275,63 @@
             text-align: left;
         }
 
+        /* КАРУСЕЛЬ STUDIO */
+        .studio-slider {
+            position: relative;
+            width: 100%;
+            min-height: 550px;
+            overflow: hidden;
+        }
+        .studio-slides-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            min-height: 550px;
+        }
+        .studio-slide {
+            flex: 0 0 100%;
+            min-height: 550px;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .studio-slide-0 { background-position: center 30%; }
+        .studio-slide-1 { background-position: center; }
+        .studio-slide-2 { background-position: center 40%; }
+        .studio-slider::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0) 60%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .studio-slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            z-index: 3;
+        }
+        .studio-dot {
+            width: 8px;
+            height: 8px;
+            background-color: rgba(255,255,255,0.6);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .studio-dot.active {
+            background-color: white;
+            width: 24px;
+            border-radius: 4px;
+        }
+
         /* БЛОК ПРО РЕФОРМЕРЫ */
         .reformer-section {
             background: #ffffff;
@@ -351,7 +408,11 @@
             padding: 48px 24px;
         }
         .btn-wrapper {
-            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
             margin-bottom: 16px;
         }
         .btn-about {
@@ -367,6 +428,7 @@
             transition: all 0.25s ease;
             font-family: 'Josefin Sans', sans-serif;
             cursor: pointer;
+            text-align: center;
         }
         .btn-about:hover {
             background: #bd6541;
@@ -455,6 +517,7 @@
         @media (max-width: 768px) {
             body { padding: 20px 12px; }
             .hero-slider, .slides-container, .slide { min-height: 380px; }
+            .studio-slider, .studio-slides-container, .studio-slide { min-height: 380px; }
             .slide-1 { background-position: left top !important; }
             .slide-0 { background-position: center 30% !important; }
             .bottom-image { background-position: right center !important; }
@@ -463,6 +526,8 @@
             .reformer-title { font-size: 1.5rem; }
             .reformer-text { font-size: 1rem; }
             .action-wrapper { padding: 40px 20px; }
+            .btn-wrapper { flex-direction: column; gap: 12px; }
+            .btn-about { width: 100%; max-width: 320px; }
         }
     </style>
 </head>
@@ -520,6 +585,20 @@
         </div>
     </div>
 
+    <!-- КАРУСЕЛЬ STUDIO -->
+    <div class="studio-slider">
+        <div class="studio-slides-container" id="studioSlidesContainer">
+            <div class="studio-slide studio-slide-0" style="background-image: url('images/studio1.jpg');"></div>
+            <div class="studio-slide studio-slide-1" style="background-image: url('images/studio2.jpg');"></div>
+            <div class="studio-slide studio-slide-2" style="background-image: url('images/studio3.jpg');"></div>
+        </div>
+        <div class="studio-slider-dots" id="studioSliderDots">
+            <div class="studio-dot active" data-index="0"></div>
+            <div class="studio-dot" data-index="1"></div>
+            <div class="studio-dot" data-index="2"></div>
+        </div>
+    </div>
+
     <!-- БЛОК ПРО РЕФОРМЕРЫ -->
     <div class="reformer-section">
         <div class="reformer-wrapper">
@@ -561,10 +640,11 @@
         </div>
     </div>
 
-    <!-- КНОПКА ЗАПИСИ И СОГЛАСИЕ -->
+    <!-- КНОПКИ ЗАПИСИ И СОГЛАСИЕ -->
     <div class="action-wrapper">
         <div class="btn-wrapper">
-            <a href="https://t.me/+79111919017" target="_blank" class="btn-about">Записаться на пробное занятие</a>
+            <a href="https://t.me/+79111919017" target="_blank" class="btn-about">Записаться на занятие в Telegram</a>
+            <a href="https://max.ru/u/f9LHodD0cOJB0IbUntQS8xhIj99OzPWNasqHXmuQvySarFdRMBwIrdoMx1E" target="_blank" class="btn-about">Записаться на занятие в MAX</a>
         </div>
         <div class="consent-box">
             <input type="checkbox" id="personalConsent" required>
@@ -605,10 +685,18 @@
 
 </div>
 
-<!-- YCLIENTS скрипт (плавающая кнопка) -->
-<script type="text/javascript" src="https://w2183283.yclients.com/widgetJS" charset="UTF-8"></script>
-
 <script>
+    // ================== YCLIENTS (управляемый виджет) ==================
+    // Установите true, когда потребуется включить виджет YCLIENTS
+    const ENABLE_YCLIENTS = false;
+    if (ENABLE_YCLIENTS) {
+        const yclientsScript = document.createElement('script');
+        yclientsScript.type = 'text/javascript';
+        yclientsScript.src = 'https://w2183283.yclients.com/widgetJS';
+        yclientsScript.charset = 'UTF-8';
+        document.body.appendChild(yclientsScript);
+    }
+
     // Бургер
     const burgerMenu = document.getElementById('burgerMenu');
     const navMenu = document.getElementById('navMenu');
@@ -628,11 +716,12 @@
     // Предзагрузка изображений
     const imagesToPreload = [
         'images/girlstretch.jpg', 'images/girlboat.jpg', 'images/main.jpg',
-        'images/class1.jpg', 'images/class2.jpg'
+        'images/class1.jpg', 'images/class2.jpg',
+        'images/studio1.jpg', 'images/studio2.jpg', 'images/studio3.jpg'
     ];
     imagesToPreload.forEach(src => { const img = new Image(); img.src = src; });
 
-    // Слайдер
+    // ================== ВЕРХНИЙ СЛАЙДЕР (HERO) ==================
     const slidesContainer = document.getElementById('slidesContainer');
     const dots = document.querySelectorAll('.dot');
     const slides = document.querySelectorAll('.slide');
@@ -708,6 +797,91 @@
     slider.addEventListener('mouseenter', stopAutoSlide);
     slider.addEventListener('mouseleave', startAutoSlide);
     startAutoSlide();
+
+    // ================== КАРУСЕЛЬ STUDIO (3 слайда) ==================
+    const studioSlidesContainer = document.getElementById('studioSlidesContainer');
+    const studioDots = document.querySelectorAll('.studio-dot');
+    const studioSlides = document.querySelectorAll('.studio-slide');
+    const totalStudioSlides = studioSlides.length;
+    let studioAutoSlideInterval, studioIsTransitioning = false;
+    let studioCurrentPosition = 0;
+
+    const firstStudioSlideClone = studioSlides[0].cloneNode(true);
+    studioSlidesContainer.appendChild(firstStudioSlideClone);
+    studioSlidesContainer.style.transform = `translateX(0%)`;
+
+    function updateStudioDots(index) {
+        const originalIndex = index % totalStudioSlides;
+        studioDots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === originalIndex);
+        });
+    }
+
+    function goToNextStudio() {
+        if (studioIsTransitioning) return;
+        studioIsTransitioning = true;
+        studioCurrentPosition++;
+        studioSlidesContainer.style.transform = `translateX(-${studioCurrentPosition * 100}%)`;
+        updateStudioDots(studioCurrentPosition);
+        setTimeout(() => {
+            if (studioCurrentPosition >= totalStudioSlides) {
+                studioSlidesContainer.style.transition = 'none';
+                studioCurrentPosition = 0;
+                studioSlidesContainer.style.transform = `translateX(0%)`;
+                updateStudioDots(0);
+                setTimeout(() => {
+                    studioSlidesContainer.style.transition = 'transform 0.5s ease-in-out';
+                }, 20);
+            }
+            studioIsTransitioning = false;
+        }, 500);
+    }
+
+    function startStudioAutoSlide() {
+        if (studioAutoSlideInterval) clearInterval(studioAutoSlideInterval);
+        studioAutoSlideInterval = setInterval(goToNextStudio, 5000);
+    }
+    function stopStudioAutoSlide() {
+        if (studioAutoSlideInterval) { clearInterval(studioAutoSlideInterval); studioAutoSlideInterval = null; }
+    }
+
+    studioDots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => {
+            stopStudioAutoSlide();
+            if (studioCurrentPosition >= totalStudioSlides) {
+                studioSlidesContainer.style.transition = 'none';
+                studioCurrentPosition = 0;
+                studioSlidesContainer.style.transform = `translateX(0%)`;
+                updateStudioDots(0);
+                setTimeout(() => {
+                    studioSlidesContainer.style.transition = 'transform 0.5s ease-in-out';
+                    if (idx === 0) {
+                        startStudioAutoSlide();
+                        return;
+                    }
+                    studioIsTransitioning = true;
+                    studioCurrentPosition = idx;
+                    studioSlidesContainer.style.transform = `translateX(-${studioCurrentPosition * 100}%)`;
+                    updateStudioDots(idx);
+                    setTimeout(() => { studioIsTransitioning = false; startStudioAutoSlide(); }, 500);
+                }, 20);
+                return;
+            }
+            if (idx === (studioCurrentPosition % totalStudioSlides)) { startStudioAutoSlide(); return; }
+            if (studioIsTransitioning) return;
+            studioIsTransitioning = true;
+            studioCurrentPosition = idx;
+            studioSlidesContainer.style.transform = `translateX(-${studioCurrentPosition * 100}%)`;
+            updateStudioDots(idx);
+            setTimeout(() => { studioIsTransitioning = false; }, 500);
+            startStudioAutoSlide();
+        });
+    });
+
+    const studioSlider = document.querySelector('.studio-slider');
+    studioSlider.addEventListener('mouseenter', stopStudioAutoSlide);
+    studioSlider.addEventListener('mouseleave', startStudioAutoSlide);
+    startStudioAutoSlide();
 </script>
 </body>
 </html>
