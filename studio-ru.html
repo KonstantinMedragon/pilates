@@ -529,6 +529,45 @@
             .btn-wrapper { flex-direction: column; gap: 12px; }
             .btn-about { width: 100%; max-width: 320px; }
         }
+
+        /* ДЕСКТОП: STUDIO — ТРИ ИЗОБРАЖЕНИЯ В РЯД, БЕЗ КАРУСЕЛИ */
+        @media (min-width: 769px) {
+            .studio-slider {
+                min-height: 0;
+                height: auto;
+                overflow: visible;
+                padding: 24px;
+            }
+            .studio-slider::after {
+                display: none;
+            }
+            .studio-slides-container {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+                min-height: 0;
+                transform: none !important;
+                transition: none !important;
+                align-items: start;
+            }
+            .studio-slide {
+                min-height: 0;
+                height: auto;
+                aspect-ratio: var(--aspect, 3 / 2);
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-color: #fafafa;
+                border-radius: 24px;
+                border: 1px solid #e7e7e7;
+            }
+            .studio-slide:nth-child(4) {
+                display: none;
+            }
+            .studio-slider-dots {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -687,7 +726,6 @@
 
 <script>
     // ================== YCLIENTS (управляемый виджет) ==================
-    // Установите true, когда потребуется включить виджет YCLIENTS
     const ENABLE_YCLIENTS = false;
     if (ENABLE_YCLIENTS) {
         const yclientsScript = document.createElement('script');
@@ -806,9 +844,27 @@
     let studioAutoSlideInterval, studioIsTransitioning = false;
     let studioCurrentPosition = 0;
 
+    // Пропорции изображений для десктопной сетки
+    const studioSlideSources = ['images/studio1.jpg', 'images/studio2.jpg', 'images/studio3.jpg'];
+    studioSlideSources.forEach((src, idx) => {
+        const img = new Image();
+        img.onload = () => {
+            const slide = document.querySelectorAll('.studio-slide')[idx];
+            if (slide && img.naturalWidth && img.naturalHeight) {
+                slide.style.setProperty('--aspect', `${img.naturalWidth} / ${img.naturalHeight}`);
+            }
+        };
+        img.src = src;
+    });
+
     const firstStudioSlideClone = studioSlides[0].cloneNode(true);
     studioSlidesContainer.appendChild(firstStudioSlideClone);
     studioSlidesContainer.style.transform = `translateX(0%)`;
+
+    const studioDesktopQuery = window.matchMedia('(min-width: 769px)');
+    function isStudioDesktop() {
+        return studioDesktopQuery.matches;
+    }
 
     function updateStudioDots(index) {
         const originalIndex = index % totalStudioSlides;
@@ -818,7 +874,7 @@
     }
 
     function goToNextStudio() {
-        if (studioIsTransitioning) return;
+        if (studioIsTransitioning || isStudioDesktop()) return;
         studioIsTransitioning = true;
         studioCurrentPosition++;
         studioSlidesContainer.style.transform = `translateX(-${studioCurrentPosition * 100}%)`;
@@ -838,6 +894,7 @@
     }
 
     function startStudioAutoSlide() {
+        if (isStudioDesktop()) return;
         if (studioAutoSlideInterval) clearInterval(studioAutoSlideInterval);
         studioAutoSlideInterval = setInterval(goToNextStudio, 5000);
     }
@@ -847,6 +904,7 @@
 
     studioDots.forEach((dot, idx) => {
         dot.addEventListener('click', () => {
+            if (isStudioDesktop()) return;
             stopStudioAutoSlide();
             if (studioCurrentPosition >= totalStudioSlides) {
                 studioSlidesContainer.style.transition = 'none';
@@ -881,7 +939,26 @@
     const studioSlider = document.querySelector('.studio-slider');
     studioSlider.addEventListener('mouseenter', stopStudioAutoSlide);
     studioSlider.addEventListener('mouseleave', startStudioAutoSlide);
-    startStudioAutoSlide();
+
+    if (!isStudioDesktop()) {
+        startStudioAutoSlide();
+    } else {
+        studioSlidesContainer.style.transition = 'none';
+        studioSlidesContainer.style.transform = 'translateX(0%)';
+    }
+
+    studioDesktopQuery.addEventListener('change', (e) => {
+        if (e.matches) {
+            stopStudioAutoSlide();
+            studioSlidesContainer.style.transition = 'none';
+            studioSlidesContainer.style.transform = 'translateX(0%)';
+            studioCurrentPosition = 0;
+            updateStudioDots(0);
+        } else {
+            studioSlidesContainer.style.transition = 'transform 0.5s ease-in-out';
+            startStudioAutoSlide();
+        }
+    });
 </script>
 </body>
 </html>
