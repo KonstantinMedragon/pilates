@@ -372,7 +372,7 @@
             margin-bottom: 0;
         }
 
-        /* BOOKING BUTTONS + CONSENT */
+        /* BOOKING BUTTON + CONSENT */
         .action-wrapper {
             background: #ffffff;
             max-width: 760px;
@@ -383,8 +383,6 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
             margin-bottom: 16px;
         }
         .btn-about {
@@ -486,6 +484,99 @@
             color: #bd6541;
         }
 
+        /* ---------- FLOATING BUTTONS (YCLIENTS REPLACEMENT) ---------- */
+        .float-btn {
+            position: fixed;
+            z-index: 950;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background-color: #4a9dd1;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-family: 'Josefin Sans', sans-serif;
+            font-weight: 500;
+            line-height: 1.15;
+            padding: 6px;
+            opacity: 0;
+            animation: floatBtnFadeIn 0.6s ease forwards;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+        }
+        .float-btn:hover,
+        .float-btn:focus-visible,
+        .float-btn:active {
+            opacity: 1 !important;
+            transform: scale(1.04);
+        }
+        .float-btn--max {
+            left: 24px;
+            bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+        }
+        .float-btn--tg {
+            right: 24px;
+            bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+        }
+        .float-btn__line {
+            display: block;
+        }
+        .float-btn--max .float-btn__line-1 {
+            font-size: 0.68rem;
+            letter-spacing: 0.02em;
+        }
+        .float-btn--max .float-btn__line-2 {
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            margin-top: 2px;
+        }
+        .float-btn--tg .float-btn__line-1 {
+            font-size: 0.62rem;
+            letter-spacing: 0.01em;
+        }
+        .float-btn--tg .float-btn__line-2 {
+            font-size: 0.64rem;
+            letter-spacing: 0.01em;
+            margin-top: 1px;
+        }
+
+        /* Пульсация только у Telegram: тонкий расходящийся контур без заливки */
+        .float-btn--tg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background-color: transparent;
+            border: 2px solid #4a9dd1;
+            z-index: -1;
+            animation: floatBtnPulse 2.2s ease-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatBtnPulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+            100% {
+                transform: scale(1.55);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatBtnFadeIn {
+            from { opacity: 0; }
+            to { opacity: 0.85; }
+        }
+
+        body.yclients-active .float-btn {
+            display: none;
+        }
+
         @media (max-width: 768px) {
             body { padding: 20px 12px; }
             .hero-slider, .slides-container, .slide { min-height: 380px; }
@@ -498,8 +589,32 @@
             .price-card { min-width: 100%; max-width: 100%; }
             .value-block { padding: 24px 20px; }
             .action-wrapper { padding: 40px 20px; }
-            .btn-wrapper { flex-direction: column; gap: 12px; }
-            .btn-about { width: 100%; max-width: 320px; }
+
+            .float-btn {
+                width: 64px;
+                height: 64px;
+                padding: 5px;
+            }
+            .float-btn--max {
+                left: 16px;
+                bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            }
+            .float-btn--tg {
+                right: 16px;
+                bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            }
+            .float-btn--max .float-btn__line-1 {
+                font-size: 0.6rem;
+            }
+            .float-btn--max .float-btn__line-2 {
+                font-size: 0.75rem;
+            }
+            .float-btn--tg .float-btn__line-1 {
+                font-size: 0.54rem;
+            }
+            .float-btn--tg .float-btn__line-2 {
+                font-size: 0.56rem;
+            }
         }
     </style>
 </head>
@@ -604,8 +719,7 @@
     <!-- BOOKING & CONSENT -->
     <div class="action-wrapper">
         <div class="btn-wrapper">
-            <a href="https://t.me/+79111919017" target="_blank" class="btn-about">Записаться в Telegram</a>
-            <a href="https://max.ru/u/f9LHodD0cOJB0IbUntQS8xhIj99OzPWNasqHXmuQvySarFdRMBwIrdoMx1E" target="_blank" class="btn-about">Записаться в MAX</a>
+            <a href="https://t.me/+79111919017" target="_blank" rel="noopener noreferrer" class="btn-about">Записаться</a>
         </div>
         <div class="consent-box">
             <input type="checkbox" id="personalConsent" required>
@@ -646,11 +760,31 @@
 
 </div>
 
+<!-- ПЛАВАЮЩИЕ КНОПКИ ЗАПИСИ -->
+<a href="https://max.ru/u/f9LHodD0cOJB0IbUntQS8xhIj99OzPWNasqHXmuQvySarFdRMBwIrdoMx1E"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="float-btn float-btn--max"
+   aria-label="Запись MAX">
+    <span class="float-btn__line float-btn__line-1">Запись</span>
+    <span class="float-btn__line float-btn__line-2">MAX</span>
+</a>
+
+<a href="https://t.me/+79111919017"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="float-btn float-btn--tg"
+   aria-label="Запись Telegram">
+    <span class="float-btn__line float-btn__line-1">Запись</span>
+    <span class="float-btn__line float-btn__line-2">Telegram</span>
+</a>
+
 <script>
     // ================== YCLIENTS (управляемый виджет) ==================
     // Установите true, когда потребуется включить виджет YCLIENTS
     const ENABLE_YCLIENTS = false;
     if (ENABLE_YCLIENTS) {
+        document.body.classList.add('yclients-active');
         const yclientsScript = document.createElement('script');
         yclientsScript.type = 'text/javascript';
         yclientsScript.src = 'https://w2183283.yclients.com/widgetJS';
